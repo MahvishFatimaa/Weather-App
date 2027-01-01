@@ -1,32 +1,19 @@
-🌤️ Weather App
-------------------------------------
-A minimal, elegant weather app built with vanilla JavaScript, HTML, and CSS — featuring real-time updates, auto-location, and a glassmorphic pastel UI.
+# ☁️ cloud club
 
-✨ Features
-• 🌍 Auto-detects current location
-• 🔍 Search any city worldwide
-• 🌈 Soft pastel glassmorphic design
-• 🌡️ Temperature, humidity, wind, pressure, AQI
-• 📱 Fully responsive (desktop to mobile)
-• ⚡ Lightweight and fast
+A small, cute weather app. Plain HTML, CSS and JavaScript: no build step, no dependencies, no API key.
 
-🚀 Quick Start
-git clone https://github.com/yourusername/weather-app.git
-cd weather-app
-python -m http.server 8000   # or npx serve
+- Current weather, air quality and the next 24 hours
+- Travelling? Search a city to see what will feel different from home
+- Search any city, with suggestions as you type, or use your location
+- A live sky behind it all: rain, snow, storms, fog, clouds, stars or too much sun
+- A little sun, moon or cloud that matches the sky (you can pet it)
 
-🔑 API Setup
-1. Get a free key from OpenWeatherMap (https://openweathermap.org/api)
-2. Replace it in text.js:
-   const apiKey = "YOUR_API_KEY";
+## Run it
 
-🛠️ Tech Stack
-HTML5 • CSS3 • JavaScript (ES6+) • OpenWeatherMap API
+```
+python3 -m http.server 8000
+```
 
-🤝 Contribute
-Fork → Branch → Commit → Push → Pull Request
+Then open http://localhost:8000. To run the checks: `node characters.test.js`, `node travel.test.js` and `node india.test.js`
 
-📝 License
-MIT License – see LICENSE
-
-⭐ Star this repo if you like minimalist, aesthetic web apps!
+Weather data by [Open-Meteo](https://open-meteo.com/) (free for non-commercial use).

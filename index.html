@@ -3,76 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App</title>
-    <link rel="stylesheet" href="style.css">
+    <title>cloud club</title>
+    <meta name="description" content="A small, cute weather app.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+    <!-- Raise every ?v= together when publishing, so browsers never mix old and new files -->
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
-    <div class="card">
-        <div class="header">
-            <h1>Weather</h1>
-            <button class="location-btn" id="locationBtn" title="Use my location">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<body class="waiting">
+    <div id="app">
+    <div id="scene" aria-hidden="true"></div>
+    <main>
+        <form id="searchForm" role="search">
+            <input type="search" id="searchInput" placeholder="Where are you going?" aria-label="Search a city" autocomplete="off" spellcheck="false" required
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+            <button type="button" id="locationBtn" title="Use my location" aria-label="Use my location">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                 </svg>
             </button>
-        </div>
+            <ul id="suggestions" role="listbox" aria-label="Cities" hidden></ul>
+        </form>
+        <p id="status" role="status"></p>
 
-        <div class="search">
-            <input type="text" placeholder="Search for a city..." spellcheck="false" id="searchInput">
-            <button id="searchBtn">
-                <img src="search.png" alt="Search">
-            </button>
+        <h1 id="place">Looking at the sky</h1>
+        <p id="region"></p>
+        <div id="now">
+            <button id="mascot" aria-label="Pet the weather"></button>
+            <p id="temp"></p>
+            <p id="sky"></p>
+            <p id="air" hidden></p>
         </div>
+        <button id="retryBtn" hidden>Try again</button>
 
-        <div class="loading">
-            <div class="spinner"></div>
-            <p>Loading...</p>
-        </div>
-
-        <div class="error">
-            <p id="errorMsg">Unable to fetch weather data</p>
-        </div>
-   
-        <div class="weather">
-            <img src="rain.png" class="weather-icon" alt="Weather">
-            <h1 class="temp">--°C</h1>
-            <h2 class="city">--</h2>
-            <p class="description">--</p>
-            
-            <div class="details">
-                <div class="col">
-                    <img src="humidity.png" alt="Humidity">
-                    <div>
-                        <p class="humidity">--%</p>
-                        <p>Humidity</p>
-                    </div>
-                </div>
-                <div class="col">
-                    <img src="wind.png" alt="Wind">
-                    <div>
-                        <p class="wind">-- km/h</p>
-                        <p>Wind Speed</p>
-                    </div>
-                </div>
+        <section id="travel" aria-labelledby="travelTitle" hidden>
+            <div>
+                <h2 id="travelTitle"></h2>
+                <button id="homeBtn">Set as home</button>
             </div>
+            <ul id="changes"></ul>
+            <p id="pack"></p>
+        </section>
 
-            <div class="extra-details">
-                <div class="extra-col">
-                    <p class="label">Feels Like</p>
-                    <p class="feels-like">--°C</p>
+        <div id="details" hidden>
+            <dl>
+                <div><dt>Feels like</dt><dd id="feels"></dd></div>
+                <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+                <div><dt>Wind</dt><dd id="wind"></dd></div>
+            </dl>
+            <div id="hours">
+                <div id="tabs" role="group" aria-label="Forecast">
+                    <button id="hoursTab" aria-pressed="true">Hours</button>
+                    <button id="weekTab" aria-pressed="false">7 days</button>
                 </div>
-                <div class="extra-col">
-                    <p class="label">Pressure</p>
-                    <p class="pressure">-- hPa</p>
-                </div>
-                <div class="extra-col aqi-col">
-                    <p class="label">Air Quality</p>
-                    <p class="aqi">--</p>
+                <div id="strip" role="group" aria-label="Next 24 hours" tabindex="0">
+                    <ol id="hourList"></ol>
                 </div>
             </div>
         </div>
+    </main>
+    <footer>Weather by <a href="https://open-meteo.com/">Open-Meteo</a></footer>
     </div>
-    <script src="text.js"></script>
+
+    <script src="characters.js?v=10"></script>
+    <script src="india.js?v=10"></script>
+    <script src="travel.js?v=10"></script>
+    <script src="text.js?v=10"></script>
 </body>
 </html>
